@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT и образование | Проект 10 класса</title>
+
+    <style>
+
+        *{
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            line-height: 1.7;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.7em;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: #1abc9c;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        nav ul li a:hover {
+            color: white;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        section {
+            padding-top: 60px;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        h3 {
+            color: #16a085;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #2980b9;
+            overflow: hidden;
+        }
+
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 6px solid #ffc107;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        /* ТАБЛИЦА */
+
+        .table-wrapper{
+            width:100%;
+            overflow-x:auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top:20px;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .compare-table th,
+        .compare-table td {
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .compare-table th {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+        }
+
+        .compare-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .feature-col {
+            font-weight: bold;
+            color: #16a085;
+            width: 30%;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 280px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .card-past {
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+        }
+
+        .card-present {
+            background: #e8f5e9;
+            border: 1px solid #c8e6c9;
+        }
+
+        .conclusion-section {
+            background: #e3f2fd;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #bbdefb;
+        }
+
+        .topic-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: transform 0.4s ease;
+            cursor: zoom-in;
+            display: block;
+        }
+
+        .topic-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-caption{
+            text-align:center;
+            color:#7f8c8d;
+            font-size:14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #7f8c8d;
+        }
+
+        /* ===== АДАПТАЦИЯ ПОД ТЕЛЕФОНЫ ===== */
+
+        @media (max-width: 768px){
+
+            header h1{
+                font-size:1.3em;
+            }
+
+            main{
+                margin:10px;
+                padding:20px 15px;
+                border-radius:12px;
+            }
+
+            section{
+                padding-top:40px;
+                margin-bottom:30px;
+            }
+
+            h2{
+                font-size:1.4em;
+            }
+
+            h3{
+                font-size:1.1em;
+            }
+
+            p,
+            li{
+                font-size:15px;
+            }
+
+            .info-box{
+                padding:18px;
+            }
+
+            .highlight-box{
+                padding:18px;
+            }
+
+            .card{
+                min-width:100%;
+            }
+
+            .topic-image{
+                max-height:250px;
+                border-radius:10px;
+            }
+
+            .topic-image:hover{
+                transform:none;
+            }
+
+            .compare-table th,
+            .compare-table td{
+                padding:10px;
+                font-size:14px;
+            }
+
+        }
+
+        @media (max-width:480px){
+
+            nav ul{
+                gap:8px;
+            }
+
+            nav ul li a{
+                font-size:13px;
+            }
+
+            main{
+                padding:15px 12px;
+            }
+
+            h2{
+                font-size:1.2em;
+            }
+
+            p,
+            li{
+                font-size:14px;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>IT в образовании: 2026</h1>
+
+    <nav>
+        <ul>
+            <li><a href="#history">История</a></li>
+            <li><a href="#comparison">Сравнение</a></li>
+            <li><a href="#journals">Журналы</a></li>
+            <li><a href="#dictionary">Справочник</a></li>
+            <li><a href="#summary">Итог</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<section id="history">
+    <h2>Глобальный этап внедрения IT</h2>
+
+    <div class="info-box">
+
+        <h3>Этап 1: Основы (1985 — 1990-е)</h3>
+
+        <img src="images/agaat.jpg" alt="Компьютер Агат" class="topic-image">
+
+        <p class="image-caption">
+            Советский учебный компьютер «Агат»
+        </p>
+
+        <p>
+            В этот период в школах начали появляться первые компьютеры.
+            Одним из самых известных был компьютер «Агат».
+            Тогда информатика только начинала развиваться,
+            а работа с компьютером считалась сложным навыком.
+        </p>
+
+        <p>
+            Ученики изучали основы программирования,
+            а компьютеры использовались в основном для обучения информатике.
+        </p>
+
+        <h3>Этап 2: Инфраструктура (2000-е — 2015)</h3>
+
+        <img src="images/class2000.jpg" alt="Компьютерный класс" class="topic-image">
+
+        <p class="image-caption">
+            Компьютерный класс в школах 2000-х годов
+        </p>
+
+        <p>
+            В 2000-х годах школы начали активно получать интернет,
+            проекторы и современные компьютерные классы.
+            Учителя стали использовать презентации,
+            видео и электронные материалы.
+        </p>
+
+        <p>
+            Также начали появляться первые электронные журналы
+            и цифровые образовательные платформы.
+        </p>
+
+        <h3>Этап 3: Экосистемы (2016 — 2026)</h3>
+
+        <img src="images/ai-school.jpg" alt="IT образование" class="topic-image">
+
+        <p class="image-caption">
+            Современные IT-технологии и нейросети в образовании
+        </p>
+
+        <p>
+            Современное образование стало частью цифровой экосистемы.
+            Ученики, учителя и родители постоянно связаны через интернет,
+            электронные журналы и образовательные платформы.
+        </p>
+
+        <p>
+            В обучение активно внедряются нейросети,
+            искусственный интеллект и онлайн-сервисы.
+            Благодаря этому обучение стало более удобным и доступным.
+        </p>
+
+    </div>
+</section>
+
+<section id="comparison">
+    <h2>Традиционное обучение vs IT-образование 2026</h2>
+
+    <div class="table-wrapper">
+
+        <table class="compare-table">
+            <thead>
+                <tr>
+                    <th>Критерий</th>
+                    <th>Традиционная школа</th>
+                    <th>IT-образование 2026</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td class="feature-col">Получение знаний</td>
+                    <td>Учебники и обычные лекции</td>
+                    <td>Видео, платформы и нейросети</td>
+                </tr>
+
+                <tr>
+                    <td class="feature-col">Проверка знаний</td>
+                    <td>Контрольные и бумажные тесты</td>
+                    <td>Онлайн-тесты и автоматическая проверка</td>
+                </tr>
+
+                <tr>
+                    <td class="feature-col">Доступность</td>
+                    <td>Обучение только в классе</td>
+                    <td>Обучение через интернет из любой точки</td>
+                </tr>
+
+                <tr>
+                    <td class="feature-col">Связь с родителями</td>
+                    <td>Бумажный дневник</td>
+                    <td>Электронный журнал и уведомления</td>
+                </tr>
+
+                <tr>
+                    <td class="feature-col">Анализ успеваемости</td>
+                    <td>Ручные отчёты</td>
+                    <td>Цифровая аналитика прогресса</td>
+                </tr>
+
+                <tr>
+                    <td class="feature-col">Подход к обучению</td>
+                    <td>Одинаковая программа для всех</td>
+                    <td>Индивидуальные задания и рекомендации</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</section>
+
+<section id="journals">
+    <h2>Электронные журналы: Новая реальность</h2>
+
+    <div class="card-container">
+
+        <div class="card card-past">
+            <h4>📉 Раньше</h4>
+
+            <ul>
+                <li>Оценки сообщались не сразу</li>
+                <li>Бумажные дневники могли теряться</li>
+                <li>Средний балл считался вручную</li>
+            </ul>
+        </div>
+
+        <div class="card card-present">
+            <h4>🚀 Сейчас</h4>
+
+            <ul>
+                <li>Оценки доступны сразу в приложении</li>
+                <li>Домашнее задание видно онлайн</li>
+                <li>Система автоматически считает статистику</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section id="dictionary">
+    <h2>Мини-справочник терминов</h2>
+
+    <div class="info-box">
+
+        <h3>ЭВМ</h3>
+        <p>
+            ЭВМ — электронно-вычислительная машина.
+            Так раньше называли компьютеры.
+        </p>
+
+        <h3>Нейросеть</h3>
+        <p>
+            Технология искусственного интеллекта,
+            которая умеет анализировать информацию
+            и помогать человеку.
+        </p>
+
+        <h3>Гибридное обучение</h3>
+        <p>
+            Формат, при котором часть занятий проходит в школе,
+            а часть — через интернет.
+        </p>
+
+        <h3>Цифровая экосистема</h3>
+        <p>
+            Единое цифровое пространство,
+            где связаны ученики, родители и учителя.
+        </p>
+
+        <h3>Электронный журнал</h3>
+        <p>
+            Онлайн-система для просмотра оценок,
+            домашних заданий и посещаемости.
+        </p>
+
+    </div>
+</section>
+
+<section id="summary" class="conclusion-section">
+    <h2>Общий вывод</h2>
+
+    <p>
+        За последние годы IT-технологии сильно изменили образование.
+        Если раньше компьютер был только дополнительным устройством,
+        то сейчас он стал важной частью обучения.
+    </p>
+
+    <p>
+        Электронные журналы, онлайн-платформы и нейросети
+        делают получение знаний более удобным и доступным.
+    </p>
+
+    <p>
+        По моему мнению, технологии будут ещё сильнее влиять
+        на образование, но роль учителя останется очень важной.
+    </p>
+
+    <div class="highlight-box">
+        <strong>Интересный факт:</strong>
+        В 1985 году один компьютерный класс мог использоваться
+        сразу несколькими школами,
+        а сегодня почти у каждого ученика есть своё цифровое устройство.
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; Проект ученика 10 класса по теме «IT в образовании»</p>
+</footer>
+
+</body>
+</html>
